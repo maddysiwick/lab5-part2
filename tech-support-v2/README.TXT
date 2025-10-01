@@ -32,3 +32,13 @@ such as Integer.
 28. it replaces the original value for the key with the new value
 29. This causes no issues, you can access the value from either key
 30. phonebook.containsKey("Madeleine Siwick");
+31. it returns a null value
+32. System.out.println(hashMap.keySet());
+
+34. A Set is a type of collection that does not allow repeat values, contrary to a List which does. A set also doesn't keep 
+items in order, unlike a List which has them ordered and allows items to be accessed via their index. A HashSet is a subclass 
+of Set that seems to make use of the hash function (?) to make accessing elements faster. The ArrayList is a subclass
+of List. Neither list or set can be used on their own, you need to create an instance of a subclass, and both are dynamic (you
+can increase the size) collections.
+
+35.I'm not sure I understand what words this question is reffering to
