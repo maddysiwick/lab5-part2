@@ -1,5 +1,6 @@
 import java.util.Scanner;
-
+import java.util.HashSet;
+import java.util.Arrays;
 /**
  * InputReader reads typed text input from the standard text terminal. 
  * The text typed by a user is then chopped into words, and a set of words 
@@ -26,12 +27,12 @@ public class InputReader
      *
      * @return  A String typed by the user.
      */
-    public String getInput()
+    public HashSet getInput()
     {
         // print prompt
         System.out.print("> ");         
-        String inputLine = reader.nextLine();
-
-        return inputLine;
+        String[] inputLine = reader.nextLine().split("\s");
+        HashSet<String> input = new HashSet(Arrays.asList(inputLine)); //37
+        return input;
     }
 }

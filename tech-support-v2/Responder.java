@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.HashMap;
+import java.util.HashSet;
 /**
  * The responder class represents a response generator object. It is used
  * to generate an automatic response. This is the second version of this 
@@ -13,8 +14,9 @@ import java.util.HashMap;
 public class Responder
 {
     private Random randomGenerator;
-    private ArrayList<String> randomResponses;
-    private HashMap<String,String> smartResponses;
+    private HashMap<String,String> randomResponses;
+    private HashMap<ArrayList<String>,String> smartResponses;
+    private String lastRandomResponse;
 
     /**
      * Construct a Responder
@@ -22,8 +24,9 @@ public class Responder
     public Responder()
     {
         randomGenerator = new Random();
-        randomResponses = new ArrayList<>();
+        randomResponses = new HashMap<>();
         smartResponses = new HashMap<>();
+        lastRandomResponse = "000";
         fillRandomResponses();
         fillSmartResponses();
     }
@@ -33,14 +36,30 @@ public class Responder
      * 
      * @return  A string that should be displayed as the response
      */
-    public String generateResponse(String word) 
+    public String generateResponse(HashSet<String> words) 
     {//33
-        for(String keyword : smartResponses.keySet()){ 
-            if(word.equals(keyword)){
-                return smartResponses.get(keyword);
+        HashMap<ArrayList<String>,Integer> options = new HashMap<>();
+        for(String word : words){  //37
+            for(ArrayList<String> key : smartResponses.keySet()){
+                if(key.contains(word)){
+                    if(options.putIfAbsent(key,new Integer(1))!=null){
+                        options.replace(key,new Integer(options.get(key).intValue()+1));
+                    }
+                }       
             }
         }
-        return pickRandomResponse();
+        ArrayList<String> bestFit = null;
+        int mostMatched = 0;
+        for(ArrayList<String> key : options.keySet()){
+            if(options.get(key)>mostMatched){
+                bestFit = key;
+                mostMatched = options.get(key).intValue();
+            }
+        }
+        if(bestFit != null){
+            return smartResponses.get(bestFit);
+        }
+        return pickRandomResponse(words);
     }
 
     /**
@@ -49,31 +68,65 @@ public class Responder
      */
     private void fillRandomResponses()
     {
-        randomResponses.add("That sounds odd. Could you describe this in more detail?");
-        randomResponses.add("""
+        randomResponses.put("1","That sounds odd. Could you describe this in more detail?");
+        randomResponses.put("why","""
                       No other customer has ever complained about this before.
                       What is your system configuration?
                       """);
-        randomResponses.add("I need a bit more information on that.");
-        randomResponses.add("Have you checked that you do not have a dll conflict?");
-        randomResponses.add("That is covered in the manual. Have you read the manual?");
-        randomResponses.add("""
+        randomResponses.put("2","I need a bit more information on that.");
+        randomResponses.put("3","Have you checked tha`t you do not have a dll conflict?");
+        randomResponses.put("how","That is covered in the manual. Have you read the manual?");
+        randomResponses.put("4","""
                       Your description is a bit wishy-washy. Have you got an expert
                       there with you who could describe this more precisely?
                       """);
-        randomResponses.add("That's not a bug, it's a feature!");
-        randomResponses.add("Could you elaborate on that?");
-        randomResponses.add("Have you tried running the app on your phone?");
-        randomResponses.add("I just checked StackOverflow - they don't know either.");
+        randomResponses.put("5","That's not a bug, it's a feature!");
+        randomResponses.put("6","Could you elaborate on that?");
+        randomResponses.put("7","Have you tried running the app on your phone?");
+        randomResponses.put("8","I just checked StackOverflow - they don't know either.");
     }
     private void fillSmartResponses(){ //33
-        smartResponses.put("bug","Have you tried ant poison?");
-        smartResponses.put("internet","You should switch from Bell to Rogers. It worked for me.");
-        smartResponses.put("slow", "Maybe try clearing some of your storage");
+        
+        smartResponses.put(createList("bug buggy".split("\s")),"Have you tried ant poison?"); //40, I know this type of string splitting 
+        //isnt very efficient, but working with arrays directly didnt seem to work
+        smartResponses.put(createList("internet wifi".split("\s")),"You should switch from Bell to Rogers. It worked for me.");
+        smartResponses.put(createList("slow".split("\s")),"Maybe try clearing some of your storage.");
+        smartResponses.put( createList("mac apple bug".split("\s")),"""
+                        This is a known bug to do with the Mac operating system. Please
+                        report it to Apple. There is nothing we can do about this.
+                        """);
+        smartResponses.put(createList("expensive cost".split("\s")), 
+                        """
+                        The cost of our product is quite competitive. Have you looked around
+                        and really compared our features?
+                        """);
+        smartResponses.put(createList("installation install".split("\s")), 
+                        """
+                        The installation is really quite straight forward. We have tons of
+                        "wizards that do all the work for you. Have you read the installation
+                        instructions?
+                        """); //38
     }
-    private String pickRandomResponse(){
-        int index = randomGenerator.nextInt(randomResponses.size());
-        return randomResponses.get(index);
+    private String pickRandomResponse(HashSet<String> input){ //39
+        for(String word : input){
+            if(randomResponses.containsKey(word)){
+                return randomResponses.get(word);
+            }
+        }
+        String current = lastRandomResponse;
+        ArrayList<String> responses = new ArrayList<>(randomResponses.values());
+        while(current == lastRandomResponse){
+            current = responses.get(randomGenerator.nextInt(responses.size()));
+        }
+        lastRandomResponse = current;
+        return current;
+    }
+    private ArrayList<String> createList(String[] keywords){ //i think that i overcomplicated it but it works
+        ArrayList<String> key = new ArrayList<>();
+        for(String keyword : keywords){
+            key.add(keyword);
+        }
+        return key;
     }
 }
 

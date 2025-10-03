@@ -41,4 +41,5 @@ of Set that seems to make use of the hash function (?) to make accessing element
 of List. Neither list or set can be used on their own, you need to create an instance of a subclass, and both are dynamic (you
 can increase the size) collections.
 
-35.I'm not sure I understand what words this question is reffering to
+35. returning the words from the input as a HashSet versus as an ArrayList would have no impact on the result.
+36. no, as the regex "\s" splits by whitespace regardless of length
