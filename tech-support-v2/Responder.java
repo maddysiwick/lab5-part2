@@ -31,10 +31,11 @@ public class Responder
         fillSmartResponses();
     }
 
-    /**
-     * Generate a response.
+     /**
+     * Generate a response from a given set of input words.
      * 
-     * @return  A string that should be displayed as the response
+     * @param words  A set of words entered by the user
+     * @return       A string that should be displayed as the response
      */
     public String generateResponse(HashSet<String> words) 
     {//33
@@ -63,8 +64,8 @@ public class Responder
     }
 
     /**
-     * Build up a list of default responses from which we can pick one
-     * if we don't know what else to say.
+     * Build up a map of default responses from which we can pick one
+     * if we don't know what else to say, or if it's associated to a general keyword such as "why", choose one bases off that
      */
     private void fillRandomResponses()
     {
@@ -85,6 +86,10 @@ public class Responder
         randomResponses.put("7","Have you tried running the app on your phone?");
         randomResponses.put("8","I just checked StackOverflow - they don't know either.");
     }
+     /**
+     * Enter all the known keyword lists and their associated responses
+     * into our response map.
+     */
     private void fillSmartResponses(){ //33
         
         smartResponses.put(createList("bug buggy".split("\s")),"Have you tried ant poison?"); //40, I know this type of string splitting 
@@ -107,6 +112,10 @@ public class Responder
                         instructions?
                         """); //38
     }
+    /**
+     * Randomly select and return one of the default responses.
+     * @return     A random default response
+     */
     private String pickRandomResponse(HashSet<String> input){ //39
         for(String word : input){
             if(randomResponses.containsKey(word)){
@@ -121,6 +130,12 @@ public class Responder
         lastRandomResponse = current;
         return current;
     }
+     /**
+     * Takes an array of keywords and turns them into an ArrayList
+     * 
+     * @param      keywords
+     * @return     an arrayList of the keywords
+     */
     private ArrayList<String> createList(String[] keywords){ //i think that i overcomplicated it but it works
         ArrayList<String> key = new ArrayList<>();
         for(String keyword : keywords){

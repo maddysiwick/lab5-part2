@@ -1,8 +1,8 @@
 import java.util.HashMap;
 /**
- * Décrivez votre classe MapTester ici.
+ * Creates a phone book with names and phone numbers
  *
- * @author (votre nom)
+ * @author Madeleine Siwick
  * @version (un numéro de version ou une date)
  */
 public class MapTester
@@ -11,7 +11,7 @@ public class MapTester
     private HashMap<String,String> phonebook;
 
     /**
-     * Constructeur d'objets de classe MapTester
+     * Constructor of MapTester objects
      */
     public MapTester()
     {
@@ -20,16 +20,22 @@ public class MapTester
     }
 
     /**
-     * Un exemple de méthode - remplacez ce commentaire par le vôtre
-     *
-     * @param  y   le paramètre de la méthode
-     * @return     la somme de x et de y
+     * enter a name and number pair
+     * 
+     * @param      name
+     * @param      number
      */
     public void enterNumber(String name, String number) //27
     {
         // Insérez votre code ici
         phonebook.put(name,number);
     }
+    /**
+     * finds the number associated with a certain name
+     * 
+     * @param      name
+     * @return     the associated number
+     */
     public String lookUpNumber(String name){
         return phonebook.get(name);
     }

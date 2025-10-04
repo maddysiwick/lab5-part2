@@ -17,8 +17,9 @@ public class SupportSystem
     private InputReader reader;
     private Responder responder;
     
-    /**
-     * Creates a technical support system.
+     /**
+     * Start the technical support system. This will print a welcome message and enter
+     * into a dialog with the user, until the user ends the dialog.
      */
     public SupportSystem()
     {
